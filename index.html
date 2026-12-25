@@ -162,7 +162,7 @@ h1 text{font-size:211px;letter-spacing:-.024em;font-weight:700;fill:currentColor
 [data-view=grid] .credit,[data-view=list] .credit{display:none}
 [data-view=grid] .grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:40px 1.4cqw}
 [data-view=grid] .card{grid-column:span 2}
-[data-view=grid] .card:nth-child(-n+2){grid-column:span 3}
+[data-view=grid] .card:first-child:nth-last-child(5),[data-view=grid] .card:nth-child(2):nth-last-child(4){grid-column:span 3}
 [data-view=grid] .card:first-child img{scale:1.05}
 [data-view=list] .grid{display:block}
 [data-view=list] .card{display:grid;grid-template-columns:14% 1fr 24%;width:100%;gap:3%;padding:14px 0;align-items:center;border-top:1px solid var(--line)}
@@ -204,7 +204,7 @@ footer h2 span{color:var(--hot)}.youtube{color:var(--hot)}
  .switch{grid-row:2;grid-column:1/-1;position:static;transform:none;justify-self:center}
  .switch button{padding-block:13px}
  [data-view=grid] .grid{display:grid;grid-template-columns:1fr;gap:30px}
- [data-view=grid] .card,[data-view=grid] .card:nth-child(-n+2){grid-column:auto}
+ [data-view=grid] .card,[data-view=grid] .card:first-child:nth-last-child(5),[data-view=grid] .card:nth-child(2):nth-last-child(4){grid-column:auto}
  [data-view=list] .card{grid-template-columns:26% 1fr;gap:5px 5%}
  [data-view=list] .thumb{grid-row:span 2;aspect-ratio:1.3}
  [data-view=list] .caption b{font-size:1.1rem}
@@ -437,8 +437,8 @@ function centerMobile(){
  }
 }
 featured.forEach((p,i)=>{
- const b=card(p,featured,false),t=i-2;
- b.style.cssText='--x:'+(38.28+t*17.45)+'%;--y:'+(t*t*1.27)+'cqw;--z:'+(4-Math.abs(t))+';--r:'+(7*t)+'deg;--pos:'+([14,54,48,53,50][i])+'%';
+ const b=card(p,featured,false),t=(i-(featured.length-1)/2)*4/(featured.length-1);
+ b.style.cssText='--x:'+(38.28+t*17.45)+'%;--y:'+(t*t*1.27)+'cqw;--z:'+(featured.length-1-Math.abs(i-2))+';--r:'+(7*t)+'deg;--pos:'+([14,54,48,53,50][i]??50)+'%';
  const action=document.createElement('span');
  action.className='peek';
  action.innerHTML=p.video?'<svg aria-hidden="true"><use href="#play"/></svg>Play film':'View project';
@@ -569,7 +569,7 @@ function videoId(s){
  }catch{return null}
 }
 function valid(data){
- if(!Array.isArray(data?.projects)||!Array.isArray(data.featured)||data.featured.length!==5||new Set(data.featured).size!==5)return false;
+ if(!Array.isArray(data?.projects)||!Array.isArray(data.featured)||data.featured.length<5||data.featured.length>7||new Set(data.featured).size!==data.featured.length)return false;
  const ids=new Set(data.projects.map(p=>p.i));
  return ids.size===data.projects.length&&data.featured.every(i=>ids.has(i))&&data.projects.every(p=>
   Number.isSafeInteger(p.i)&&p.i>=0&&typeof p.title==='string'&&typeof p.year==='string'&&Number.isInteger(p.cat)&&p.cat>=1&&p.cat<=4&&
